@@ -8,6 +8,8 @@ import type { QubicProvider } from '@/lib/dapp/provider'
 let providerBundle: string
 
 beforeAll(async () => {
+  // Standalone build for fast classic-script VM tests; full-build chunk import/export
+  // enforcement (including manualChunks) lives in vite.config.ts.
   const result = await build({
     configFile: false,
     publicDir: false,
