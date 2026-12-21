@@ -471,7 +471,7 @@
     "importVault": "Import vault backup"
   },
   "dapp": {
-    "idnWarning": "Internationalized domain",
+    "idnWarning": "Domain contains special characters",
     "approval": {
       "title": "Connection request",
       "connectTitle": "Connection request",

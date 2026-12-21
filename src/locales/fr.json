@@ -471,6 +471,7 @@
     "subtitle": "Votre portefeuille est verrouillé par sécurité. Entrez votre mot de passe pour continuer."
   },
   "dapp": {
+    "idnWarning": "Le domaine contient des caractères spéciaux",
     "approval": {
       "title": "Demande de connexion",
       "connectTitle": "Demande de connexion",
