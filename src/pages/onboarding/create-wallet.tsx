@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { generateSeed, isSeedLike } from '@/lib/seed'
 import { validatePassphraseStrength } from '@/lib/passphrase'
 import { setUnlocked } from '@/lib/lock'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import {
   openBrowserVault,
   setOnboarded,
@@ -62,6 +63,12 @@ const CreateWallet = ({
     setConfirmPassphrase('')
     setHasConfirmedSeedBackup(false)
   }
+
+  useOnWalletLock(() => {
+    // First-time onboarding has no wallet to lock, and a missing unlock timestamp reads as locked.
+    if (variant !== 'add-address') return
+    clearSensitiveState()
+  })
 
   useEffect(() => {
     let isActive = true

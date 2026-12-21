@@ -471,6 +471,7 @@
     "subtitle": "为确保安全，您的钱包已锁定。请输入密码以继续。"
   },
   "dapp": {
+    "idnWarning": "域名包含特殊字符",
     "approval": {
       "title": "连接请求",
       "connectTitle": "连接请求",

@@ -17,6 +17,7 @@ import {
   saveCachedAccounts,
 } from '@/lib/accounts'
 import { setUnlocked } from '@/lib/lock'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import {
   openBrowserVault,
   setOnboarded,
@@ -72,6 +73,12 @@ const ImportSeed = ({
     setPassphrase('')
     setDerivedIdentity(null)
   }
+
+  useOnWalletLock(() => {
+    // First-time onboarding has no wallet to lock, and a missing unlock timestamp reads as locked.
+    if (variant !== 'add-address') return
+    clearSensitiveState()
+  })
 
   const handleSeedChange = (value: string) => {
     setSeed(normalizeSeedInput(value))

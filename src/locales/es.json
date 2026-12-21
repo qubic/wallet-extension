@@ -471,6 +471,7 @@
     "subtitle": "Tu billetera está bloqueada por seguridad. Ingresa tu contraseña para continuar."
   },
   "dapp": {
+    "idnWarning": "El dominio contiene caracteres especiales",
     "approval": {
       "title": "Solicitud de conexión",
       "connectTitle": "Solicitud de conexión",

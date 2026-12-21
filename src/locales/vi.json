@@ -471,6 +471,7 @@
     "subtitle": "Ví của bạn đã bị khóa để đảm bảo an toàn. Nhập mật khẩu để tiếp tục."
   },
   "dapp": {
+    "idnWarning": "Tên miền chứa ký tự đặc biệt",
     "approval": {
       "title": "Yêu cầu kết nối",
       "connectTitle": "Yêu cầu kết nối",

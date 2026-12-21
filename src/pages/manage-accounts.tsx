@@ -21,6 +21,7 @@ import {
   setOnboarded,
 } from '@/lib/vault'
 import { useQutilBalances } from '@/hooks/use-qutil-balance'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import { REFRESH_INTERVAL_ACCOUNT_LIST_BALANCE } from '@/lib/config/refresh-intervals'
 import AccountListItem from '@/components/pages/manage-accounts/account-list-item'
 import AddAccountDrawer from '@/components/pages/manage-accounts/add-account-drawer'
@@ -124,6 +125,14 @@ const ManageAccounts = () => {
       window.removeEventListener('wallet-account-updated', handleStorage)
     }
   }, [refreshFromCache])
+
+  useOnWalletLock(() => {
+    setRevealedSeed('')
+    setSeedTarget(null)
+    setPassphraseInput('')
+    setPassphrasePromptOpen(false)
+    setPendingAction(null)
+  })
 
   const balances = useQutilBalances(
     orderedAccounts.map((account) => account.identity),
