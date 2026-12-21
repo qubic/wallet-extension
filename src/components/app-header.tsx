@@ -1,12 +1,5 @@
-import {
-  CopyIcon,
-  EyeIcon,
-  PanelRightOpenIcon,
-  PlusIcon,
-  UsersIcon,
-  WalletIcon,
-  XIcon,
-} from 'lucide-react'
+import { CopyIcon, PanelRightOpenIcon, PlusIcon, UsersIcon, XIcon } from 'lucide-react'
+import AccountAvatar from '@/components/account-avatar'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { formatBalanceCompact, truncateString } from '@/lib/utils'
@@ -14,8 +7,7 @@ import { setOnboarded } from '@/lib/vault'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useClipboardCopy } from '@/hooks/use-clipboard-copy'
-import { useQueries } from '@tanstack/react-query'
-import { useSdk } from '@qubic-labs/react'
+import { useQutilBalances } from '@/hooks/use-qutil-balance'
 import { HIDDEN_BALANCE, useBalanceVisibility } from '@/lib/balance-visibility'
 import {
   getAccountOrder,
@@ -25,7 +17,6 @@ import {
 } from '@/lib/accounts'
 import { useNavigate } from 'react-router-dom'
 import { useCallback } from 'react'
-import { REFRESH_INTERVAL_BACKGROUND_BALANCE } from '@/lib/config/refresh-intervals'
 
 type AppHeaderProps = {
   onToggleSidePanel: () => void
@@ -42,7 +33,6 @@ const AppHeader = ({
 }: AppHeaderProps) => {
   const { t } = useTranslation()
   const { isVisible } = useBalanceVisibility()
-  const sdk = useSdk()
   const navigate = useNavigate()
   const { copyText } = useClipboardCopy({
     successTitle: t('home.toast.copySuccess'),
@@ -58,6 +48,10 @@ const AppHeader = ({
     Array<{ name: string; identity: string; watchOnly?: boolean }>
   >([])
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const activeAccount = useMemo(
+    () => accounts.find((account) => account.identity === identity),
+    [accounts, identity],
+  )
 
   const refreshAccounts = useCallback(() => {
     const nextAccountName =
@@ -92,25 +86,11 @@ const AppHeader = ({
     setAccounts([...ordered, ...remaining])
   }, [t])
 
-  const balanceQueries = useQueries({
-    queries: accounts.map((account) => ({
-      queryKey: ['qubic', 'balance', account.identity],
-      queryFn: () => sdk.rpc.live.balance(account.identity),
-      enabled: accounts.length > 0,
-      refetchInterval: REFRESH_INTERVAL_BACKGROUND_BALANCE,
-    })),
-  })
-
-  const balanceByIdentity = useMemo(() => {
-    const map = new Map<string, bigint>()
-    accounts.forEach((account, index) => {
-      const data = balanceQueries[index]?.data
-      if (data?.balance !== undefined) {
-        map.set(account.identity, data.balance)
-      }
-    })
-    return map
-  }, [accounts, balanceQueries])
+  const balances = useQutilBalances(
+    accounts.map((account) => account.identity),
+    { enabled: isMenuOpen },
+  )
+  const balanceByIdentity = balances.data ?? new Map<string, bigint>()
   const handleCopyIdentity = async () => {
     await copyText(identity)
   }
@@ -120,13 +100,6 @@ const AppHeader = ({
     setAccountName(selected.name)
     setIdentity(selected.identity)
     setIsMenuOpen(false)
-
-    // Trigger immediate refresh for the selected account
-    const accountIndex = accounts.findIndex((acc) => acc.identity === selected.identity)
-    if (accountIndex !== -1) {
-      void balanceQueries[accountIndex]?.refetch()
-    }
-
     navigate('/home')
   }
 
@@ -158,9 +131,12 @@ const AppHeader = ({
               className="flex min-w-0 items-center gap-3 text-left"
               aria-label={t('home.accounts.selectLabel')}
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border/60 bg-card">
-                <WalletIcon className="h-5 w-5 text-primary" />
-              </div>
+              <AccountAvatar
+                identity={identity}
+                name={accountName}
+                watchOnly={activeAccount?.watchOnly}
+                size="sm"
+              />
               <div className="flex min-w-0 flex-col">
                 <span
                   className="truncate text-sm font-semibold text-foreground"
@@ -213,18 +189,21 @@ const AppHeader = ({
                       key={account.identity}
                       type="button"
                       onClick={() => handleSelectAccount(account)}
-                      className={`flex w-full items-center rounded-md px-2 py-2 text-left text-sm transition hover:bg-muted/30 ${
+                      className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition hover:bg-muted/30 ${
                         account.identity === identity ? 'bg-muted/20' : ''
                       }`}
                     >
+                      <AccountAvatar
+                        identity={account.identity}
+                        name={account.name}
+                        watchOnly={account.watchOnly}
+                        size="sm"
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex min-w-0 items-center gap-2">
                           <span className="min-w-0 flex-1 truncate font-medium text-foreground">
                             {account.name}
                           </span>
-                          {account.watchOnly && (
-                            <EyeIcon className="size-3 shrink-0 text-muted-foreground" />
-                          )}
                           {account.identity === identity && (
                             <span className="shrink-0 text-[11px] text-primary">
                               {t('accounts.manage.active')}
