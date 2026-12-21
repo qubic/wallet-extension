@@ -74,7 +74,11 @@ const ImportSeed = ({
     setDerivedIdentity(null)
   }
 
-  useOnWalletLock(clearSensitiveState)
+  useOnWalletLock(() => {
+    // First-time onboarding has no wallet to lock, and a missing unlock timestamp reads as locked.
+    if (variant !== 'add-address') return
+    clearSensitiveState()
+  })
 
   const handleSeedChange = (value: string) => {
     setSeed(normalizeSeedInput(value))
