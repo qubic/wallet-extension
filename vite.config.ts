@@ -48,6 +48,25 @@ const manifestPlugin = (mode: ManifestMode, outDir: string): Plugin => ({
   },
 })
 
+const inpageProviderGuardPlugin = (): Plugin => ({
+  name: 'inpage-provider-classic-script-guard',
+  generateBundle(_, bundle) {
+    const chunk = bundle['assets/inpage-provider.js']
+    if (!chunk || chunk.type !== 'chunk') {
+      this.error(
+        'Expected assets/inpage-provider.js to be emitted as a chunk, but it was not found.',
+      )
+    }
+
+    const imports = [...chunk.imports, ...chunk.dynamicImports]
+    if (imports.length > 0 || chunk.exports.length > 0) {
+      this.error(
+        `assets/inpage-provider.js is injected as a classic script and must be self-contained (imports: [${imports.join(', ')}], exports: [${chunk.exports.join(', ')}]). Keep runtime logic self-contained and use type-only imports in src/extension/inpage-provider.ts.`,
+      )
+    }
+  },
+})
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   if (!SUPPORTED_MODES.includes(mode as (typeof SUPPORTED_MODES)[number])) {
@@ -73,6 +92,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       extensionReloadPlugin(isExtensionDev),
       manifestPlugin(isExtensionDev ? 'development' : 'production', outDir),
+      inpageProviderGuardPlugin(),
     ],
     build: {
       outDir,
