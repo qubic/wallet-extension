@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { identityFromSeed } from '@qubic-labs/core'
 import { ArrowLeftIcon, ArrowRightIcon, KeyRoundIcon } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
@@ -16,7 +16,8 @@ import {
   isAccountNameTaken,
   saveCachedAccounts,
 } from '@/lib/accounts'
-import { isWalletLocked, setUnlocked } from '@/lib/lock'
+import { setUnlocked } from '@/lib/lock'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import {
   openBrowserVault,
   setOnboarded,
@@ -73,16 +74,7 @@ const ImportSeed = ({
     setDerivedIdentity(null)
   }
 
-  useEffect(() => {
-    const onLock = () => {
-      if (!isWalletLocked()) return
-      setSeed('')
-      setPassphrase('')
-      setDerivedIdentity(null)
-    }
-    window.addEventListener('wallet-lock-updated', onLock)
-    return () => window.removeEventListener('wallet-lock-updated', onLock)
-  }, [])
+  useOnWalletLock(clearSensitiveState)
 
   const handleSeedChange = (value: string) => {
     setSeed(normalizeSeedInput(value))
