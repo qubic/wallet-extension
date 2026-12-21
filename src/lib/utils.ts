@@ -151,8 +151,9 @@ export const formatAddressLabel = (
 
 export const hasIdnHostname = (origin: string): boolean => {
   try {
+    // URL() converts Unicode hostnames to punycode, so an IDN label always starts with "xn--".
     const { hostname } = new URL(origin)
-    return hostname.includes('xn--') || /[^a-z0-9.-]/i.test(hostname)
+    return hostname.split('.').some((label) => label.startsWith('xn--'))
   } catch {
     return false
   }
