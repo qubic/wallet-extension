@@ -13,6 +13,7 @@ import { formatAddressLabel, formatBalance, parseAmount } from '@/lib/utils'
 import { useAddressName } from '@/hooks/use-address-name'
 import { NATIVE_TOKEN_SYMBOL } from '@/lib/config/constants'
 import SummaryRow from '@/components/pages/transfer/summary-row'
+import SmartContractTransferWarning from '@/components/smart-contract-transfer-warning'
 
 type ConfirmationDrawerProps = {
   open: boolean
@@ -41,6 +42,7 @@ const ConfirmationDrawer = ({
   const parsed = parseAmount(amount) || 0n
   const sourceName = useAddressName(sourceIdentity)
   const recipientName = useAddressName(recipient)
+  const smartContractName = recipientName?.type === 'smartContract' ? recipientName.name : undefined
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -55,6 +57,12 @@ const ConfirmationDrawer = ({
         </DrawerHeader>
 
         <div className="flex-1 space-y-4 overflow-y-auto px-4 pb-2">
+          {smartContractName && (
+            <SmartContractTransferWarning
+              contractName={smartContractName}
+              variant={tokenName === NATIVE_TOKEN_SYMBOL ? 'transfer' : 'asset'}
+            />
+          )}
           <div className="space-y-3">
             <SummaryRow
               label={t('transfer.confirm.from')}

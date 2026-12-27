@@ -350,6 +350,12 @@
       "balanceLoading": "Espera a que se cargue el saldo.",
       "insufficientQuForFee": "Saldo QUBIC insuficiente para cubrir la comisión de {{fee}} QU."
     },
+    "smartContractWarning": {
+      "title": "La dirección de destino es un contrato inteligente",
+      "text": "Corresponde al contrato inteligente \"{{contractName}}\". Una transferencia simple no llama al contrato; el importe pasa a formar parte de su saldo de forma permanente y no se puede recuperar. Para interactuar con el contrato, cancela y usa su DApp.",
+      "textDapp": "Corresponde al contrato inteligente \"{{contractName}}\". Una transferencia simple no llama al contrato; el importe pasa a formar parte de su saldo de forma permanente y no se puede recuperar. Si esperabas que esta transferencia activara una acción del contrato, cancélala.",
+      "textAsset": "Los activos se transferirán al contrato inteligente \"{{contractName}}\" y lo más probable es que no se puedan recuperar. Si no pretendías enviarlos a este contrato, cancela."
+    },
     "confirm": {
       "title": "Confirmar transferencia",
       "description": "Revisa los detalles antes de enviar.",

@@ -350,6 +350,12 @@
       "balanceLoading": "Veuillez attendre le chargement du solde.",
       "insufficientQuForFee": "Solde QUBIC insuffisant pour couvrir les frais de transfert de {{fee}} QU."
     },
+    "smartContractWarning": {
+      "title": "L'adresse de destination est un contrat intelligent",
+      "text": "Elle correspond au contrat intelligent \"{{contractName}}\". Un simple transfert n'appelle pas le contrat ; le montant est définitivement ajouté à son solde et ne peut pas être récupéré. Pour interagir avec le contrat, annulez et utilisez sa DApp.",
+      "textDapp": "Elle correspond au contrat intelligent \"{{contractName}}\". Un simple transfert n'appelle pas le contrat ; le montant est définitivement ajouté à son solde et ne peut pas être récupéré. Si vous vous attendiez à ce que ce transfert déclenche une action du contrat, annulez-le.",
+      "textAsset": "Les actifs seront transférés au contrat intelligent \"{{contractName}}\" et ne pourront très probablement pas être récupérés. Si vous ne vouliez pas les envoyer à ce contrat, annulez."
+    },
     "confirm": {
       "title": "Confirmer le transfert",
       "description": "Vérifiez les détails avant d'envoyer.",

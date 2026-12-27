@@ -350,6 +350,12 @@
       "balanceLoading": "Lütfen bakiyenin yüklenmesini bekleyin.",
       "insufficientQuForFee": "{{fee}} QU transfer ücreti için yeterli QUBIC bakiyesi yok."
     },
+    "smartContractWarning": {
+      "title": "Hedef adres bir akıllı sözleşmedir",
+      "text": "Bu adres \"{{contractName}}\" akıllı sözleşmesine aittir. Basit bir transfer sözleşmeyi çağırmaz; tutar kalıcı olarak sözleşmenin bakiyesinin bir parçası olur ve geri alınamaz. Sözleşmeyle etkileşim kurmak için iptal edin ve sözleşmenin DApp'ini kullanın.",
+      "textDapp": "Bu adres \"{{contractName}}\" akıllı sözleşmesine aittir. Basit bir transfer sözleşmeyi çağırmaz; tutar kalıcı olarak sözleşmenin bakiyesinin bir parçası olur ve geri alınamaz. Bu transferin sözleşmede bir işlem tetiklemesini bekliyorsanız, iptal edin.",
+      "textAsset": "Varlıklar \"{{contractName}}\" akıllı sözleşmesine aktarılacak ve büyük olasılıkla geri alınamayacak. Bunları bu sözleşmeye göndermek istemediyseniz, iptal edin."
+    },
     "confirm": {
       "title": "Transferi onayla",
       "description": "Göndermeden önce detayları gözden geçirin.",

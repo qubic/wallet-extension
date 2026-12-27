@@ -350,6 +350,12 @@
       "balanceLoading": "Please wait for balance to load.",
       "insufficientQuForFee": "Insufficient QUBIC balance to cover the {{fee}} QU transfer fee."
     },
+    "smartContractWarning": {
+      "title": "The destination address is a smart contract",
+      "text": "It corresponds to the \"{{contractName}}\" smart contract. A plain transfer does not call the contract; the amount becomes part of its balance permanently and cannot be recovered. To interact with the contract, cancel and use its dApp.",
+      "textDapp": "It corresponds to the \"{{contractName}}\" smart contract. A plain transfer does not call the contract; the amount becomes part of its balance permanently and cannot be recovered. If you expected this transfer to trigger an action on the contract, cancel it.",
+      "textAsset": "The assets will be transferred to the \"{{contractName}}\" smart contract and most likely cannot be recovered. If you did not intend to send them to this contract, cancel."
+    },
     "confirm": {
       "title": "Confirm transfer",
       "description": "Review the details before sending.",

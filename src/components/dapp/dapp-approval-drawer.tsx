@@ -34,6 +34,8 @@ import {
   NATIVE_TOKEN_SYMBOL,
 } from '@/lib/config/constants'
 import AddressLabel from '@/components/address-label'
+import SmartContractTransferWarning from '@/components/smart-contract-transfer-warning'
+import { useAddressName } from '@/hooks/use-address-name'
 import { useTxTypeDescription } from '@/hooks/use-tx-type-description'
 import { isWalletLocked } from '@/lib/lock'
 import { validateVaultPassphrase } from '@/lib/vault'
@@ -115,6 +117,15 @@ const DappApprovalDrawer = () => {
         current.method === 'sendTransaction') &&
       accountSummary?.accountWatchOnly,
   )
+  const isSimpleTransfer = txSummary?.inputType === '0' && Number(txSummary?.amount) > 0
+  const toAddressName = useAddressName(txSummary?.toIdentity ?? '')
+  const smartContractName =
+    (current?.method === 'signTransaction' || current?.method === 'sendTransaction') &&
+    !isWatchOnlySigningRequest &&
+    isSimpleTransfer &&
+    toAddressName?.type === 'smartContract'
+      ? toAddressName.name
+      : undefined
   const { ref: passphraseInputRef, onOpenAutoFocus: onPassphraseOpenAutoFocus } =
     useDrawerAutoFocus<HTMLInputElement>({
       enabled: requiresPassphrase && !isWatchOnlySigningRequest,
@@ -218,7 +229,6 @@ const DappApprovalDrawer = () => {
       }
       if (approved && current.method === 'sendTransaction') {
         if (result.executed === true) {
-          const isSimpleTransfer = txSummary?.inputType === '0' && Number(txSummary?.amount) > 0
           const targetTick =
             result.targetTick && Number.isFinite(result.targetTick)
               ? formatNumber(result.targetTick)
@@ -392,6 +402,9 @@ const DappApprovalDrawer = () => {
                   )}
                 </div>
               )}
+            {smartContractName && (
+              <SmartContractTransferWarning contractName={smartContractName} variant="dapp" />
+            )}
             {isWatchOnlySigningRequest && accountSummary && (
               <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
                 <div className="flex items-center gap-3">
