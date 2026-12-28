@@ -35,7 +35,7 @@ import {
 } from '@/lib/config/constants'
 import AddressLabel from '@/components/address-label'
 import SmartContractTransferWarning from '@/components/smart-contract-transfer-warning'
-import { useAddressName } from '@/hooks/use-address-name'
+import { useSmartContractName } from '@/lib/qubic-static'
 import { useTxTypeDescription } from '@/hooks/use-tx-type-description'
 import { isWalletLocked } from '@/lib/lock'
 import { validateVaultPassphrase } from '@/lib/vault'
@@ -118,13 +118,12 @@ const DappApprovalDrawer = () => {
       accountSummary?.accountWatchOnly,
   )
   const isSimpleTransfer = txSummary?.inputType === '0' && Number(txSummary?.amount) > 0
-  const toAddressName = useAddressName(txSummary?.toIdentity ?? '')
+  const contractName = useSmartContractName(txSummary?.toIdentity ?? '')
   const smartContractName =
     (current?.method === 'signTransaction' || current?.method === 'sendTransaction') &&
     !isWatchOnlySigningRequest &&
-    isSimpleTransfer &&
-    toAddressName?.type === 'smartContract'
-      ? toAddressName.name
+    isSimpleTransfer
+      ? contractName
       : undefined
   const { ref: passphraseInputRef, onOpenAutoFocus: onPassphraseOpenAutoFocus } =
     useDrawerAutoFocus<HTMLInputElement>({
