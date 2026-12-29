@@ -41,7 +41,7 @@ import {
   hasManagementRightsProcedure,
 } from '@/lib/transfer-rights'
 import { addPendingTransaction, PENDING_SETTLED_EVENT } from '@/lib/pending-transactions'
-import { isWalletLocked } from '@/lib/lock'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import { useTickInfo, fetchTickInfo } from '@/lib/network-stats'
 import {
   compareBigIntDesc,
@@ -233,19 +233,12 @@ const TransferRights = () => {
     }
   }, [balance, tickInfo, ownedAssets])
 
-  useEffect(() => {
-    const handleLockUpdate = () => {
-      if (!isWalletLocked()) return
-      seedRef.current = null
-      setDrawerOpen(false)
-      setStep(selectedAssetKey ? 'form' : 'select-asset')
-      setSending(false)
-    }
-    window.addEventListener('wallet-lock-updated', handleLockUpdate)
-    return () => {
-      window.removeEventListener('wallet-lock-updated', handleLockUpdate)
-    }
-  }, [selectedAssetKey])
+  useOnWalletLock(() => {
+    seedRef.current = null
+    setDrawerOpen(false)
+    setStep(selectedAssetKey ? 'form' : 'select-asset')
+    setSending(false)
+  })
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {}

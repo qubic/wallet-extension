@@ -149,6 +149,16 @@ export const formatAddressLabel = (
   return `${name} (${truncated})`
 }
 
+export const hasIdnHostname = (origin: string): boolean => {
+  try {
+    // URL() converts Unicode hostnames to punycode, so an IDN label always starts with "xn--".
+    const { hostname } = new URL(origin)
+    return hostname.split('.').some((label) => label.startsWith('xn--'))
+  } catch {
+    return false
+  }
+}
+
 export type ExplorerObject = 'tx'
 
 export const compareBigIntDesc = (a: string, b: string): number => {

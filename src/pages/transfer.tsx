@@ -23,7 +23,7 @@ import {
   buildAssetTransferPayload,
 } from '@/lib/qx'
 import { addPendingTransaction, PENDING_SETTLED_EVENT } from '@/lib/pending-transactions'
-import { isWalletLocked } from '@/lib/lock'
+import { useOnWalletLock } from '@/hooks/use-on-wallet-lock'
 import { useLatestStats, useTickInfo, fetchTickInfo } from '@/lib/network-stats'
 import ConfirmationDrawer from '@/components/pages/transfer/confirmation-drawer'
 import TransferForm from '@/components/pages/transfer/transfer-form'
@@ -113,20 +113,12 @@ const Transfer = () => {
     }
   }, [balance, tickInfo])
 
-  useEffect(() => {
-    const handleLockUpdate = () => {
-      if (!isWalletLocked()) return
-      seedRef.current = null
-      setDrawerOpen(false)
-      setStep('form')
-      setSending(false)
-    }
-
-    window.addEventListener('wallet-lock-updated', handleLockUpdate)
-    return () => {
-      window.removeEventListener('wallet-lock-updated', handleLockUpdate)
-    }
-  }, [])
+  useOnWalletLock(() => {
+    seedRef.current = null
+    setDrawerOpen(false)
+    setStep('form')
+    setSending(false)
+  })
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {}
