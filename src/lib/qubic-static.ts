@@ -28,6 +28,9 @@ export const useSmartContracts = () =>
     staleTime: STALE_TIME_STATIC_DATA,
   })
 
+export const useSmartContractName = (address: string) =>
+  useSmartContracts().data?.find((c) => c.address === address)?.name
+
 export const useAddressLabels = () =>
   useQuery({
     queryKey: ['qubic-static', 'address-labels'],

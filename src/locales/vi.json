@@ -350,6 +350,12 @@
       "balanceLoading": "Vui lòng đợi tải số dư.",
       "insufficientQuForFee": "Không đủ số dư QUBIC để trang trải phí chuyển {{fee}} QU."
     },
+    "smartContractWarning": {
+      "title": "Địa chỉ nhận là một hợp đồng thông minh",
+      "text": "Địa chỉ này thuộc về hợp đồng thông minh \"{{contractName}}\". Một giao dịch chuyển thông thường không gọi hợp đồng; số tiền sẽ vĩnh viễn trở thành một phần số dư của hợp đồng và không thể lấy lại. Để tương tác với hợp đồng, hãy hủy và sử dụng DApp của hợp đồng đó.",
+      "textDapp": "Địa chỉ này thuộc về hợp đồng thông minh \"{{contractName}}\". Một giao dịch chuyển thông thường không gọi hợp đồng; số tiền sẽ vĩnh viễn trở thành một phần số dư của hợp đồng và không thể lấy lại. Nếu bạn mong đợi giao dịch chuyển này kích hoạt một hành động của hợp đồng, hãy hủy nó.",
+      "textAsset": "Tài sản sẽ được chuyển đến hợp đồng thông minh \"{{contractName}}\" và rất có thể không thể lấy lại. Nếu bạn không định gửi chúng đến hợp đồng này, hãy hủy."
+    },
     "confirm": {
       "title": "Xác nhận chuyển khoản",
       "description": "Xem lại chi tiết trước khi gửi.",

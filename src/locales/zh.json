@@ -350,6 +350,12 @@
       "balanceLoading": "请等待余额加载完成。",
       "insufficientQuForFee": "QUBIC 余额不足以支付 {{fee}} QU 的转账手续费。"
     },
+    "smartContractWarning": {
+      "title": "目标地址是一个智能合约",
+      "text": "该地址属于智能合约 \"{{contractName}}\"。普通转账不会调用合约；金额将永久成为合约余额的一部分，且无法取回。若要与合约交互，请取消并使用其 DApp。",
+      "textDapp": "该地址属于智能合约 \"{{contractName}}\"。普通转账不会调用合约；金额将永久成为合约余额的一部分，且无法取回。如果您预期此转账会触发合约的操作，请取消。",
+      "textAsset": "资产将转移至智能合约 \"{{contractName}}\"，且很可能无法取回。如果您并非有意发送至此合约，请取消。"
+    },
     "confirm": {
       "title": "确认转账",
       "description": "发送前请核实以下详情。",
